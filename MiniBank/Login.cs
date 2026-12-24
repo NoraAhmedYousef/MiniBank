@@ -1,7 +1,6 @@
 namespace MiniBank;
 
-// The bank's login gate. A bank employee must authenticate before the
-// system is reachable. Three attempts, then the program exits.
+
 public static class Login
 {
     private const int MaxAttempts = 3;
