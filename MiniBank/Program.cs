@@ -1,16 +1,22 @@
 using MiniBank;
 
-const string dataPath = "bank_data.json";
-
-BankService service;
-try
+internal class Program
 {
-    service = Storage.Load(dataPath);
-}
-catch (BankException ex)
-{
-    Console.WriteLine($"Could not load data: {ex.Message}");
-    return;
-}
+    private static void Main(string[] args)
+    {
+        const string dataPath = "bank_data.json";
 
-new Menu(service, dataPath).Run();
+        BankService service;
+        try
+        {
+            service = Storage.Load(dataPath);
+        }
+        catch (BankException ex)
+        {
+            Console.WriteLine($"Could not load data: {ex.Message}");
+            return;
+        }
+
+        new Menu(service, dataPath).Run();
+    }
+}
