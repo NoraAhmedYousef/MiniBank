@@ -10,6 +10,88 @@ public class Menu
     private readonly FixedDepositManager _deposits;
     private readonly string _path;
 
+ private static readonly string[] MenuOptions =
+    {
+        "1) Add customer",
+        "2) Open account",
+        "3) Deposit",
+        "4) Withdraw",
+        "5) Transfer",
+        "6) List customers and accounts",
+        "7) Print audit log",
+        "8) Print audit log for one account",
+        "9) Break fixed deposit",
+        "10) Run month-end",
+        "11) Show all alerts",
+        "0) Exit",
+    };
+
+    // Arrow-key selector for the main menu. Uses the already-printed menu as the
+    // backdrop: the 12 option lines sit directly above the "Choose: " prompt.
+    private static string ReadMenuChoice()
+    {
+        
+        if (Console.IsInputRedirected || Console.IsOutputRedirected)
+            return Prompt("Choose");
+
+        int top = Console.CursorTop - MenuOptions.Length;
+
+        ConsoleColor bg = Console.BackgroundColor;
+        ConsoleColor fg = Console.ForegroundColor;
+        Console.CursorVisible = false;
+
+        int width = Math.Max(1, Console.WindowWidth - 1);
+        int sel = 0;
+
+        void Paint(int index, bool selected)
+        {
+            Console.SetCursorPosition(0, top + index);
+            Console.BackgroundColor = selected ? fg : bg;
+            Console.ForegroundColor = selected ? bg : fg;
+            Console.Write(MenuOptions[index].PadRight(width));
+        }
+
+        string Finish()
+        {
+            string choice = sel == MenuOptions.Length - 1 ? "0" : (sel + 1).ToString();
+
+            
+            Console.BackgroundColor = bg;
+            Console.ForegroundColor = fg;
+            Console.SetCursorPosition("Choose: ".Length, top + MenuOptions.Length);
+            Console.Write(choice);
+            Console.WriteLine();
+            Console.CursorVisible = true;
+            return choice;
+        }
+
+        for (int i = 0; i < MenuOptions.Length; i++)
+            Paint(i, i == sel);
+        Console.SetCursorPosition(0, top + sel);
+
+        while (true)
+        {
+            ConsoleKeyInfo key = Console.ReadKey(true);
+            int next = sel;
+
+            switch (key.Key)
+            {
+                case ConsoleKey.UpArrow:   next = (sel + MenuOptions.Length - 1) % MenuOptions.Length; break;
+                case ConsoleKey.DownArrow: next = (sel + 1) % MenuOptions.Length; break;
+                case ConsoleKey.Home:      next = 0; break;
+                case ConsoleKey.End:       next = MenuOptions.Length - 1; break;
+                case ConsoleKey.Enter:     return Finish();
+                case ConsoleKey.Escape:    sel = MenuOptions.Length - 1; return Finish(); 
+            }
+
+            if (next == sel) continue;
+
+            Paint(sel, false);
+            Paint(next, true);
+            sel = next;
+            Console.SetCursorPosition(0, top + sel);
+        }
+    }
     public Menu(BankService service, string path)
     {
         _service = service;
@@ -26,7 +108,7 @@ public class Menu
         while (running)
         {
             PrintMenu();
-            string choice = Prompt("Choose");
+            string choice = ReadMenuChoice();
 
             try
             {
