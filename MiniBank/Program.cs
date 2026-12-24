@@ -6,6 +6,10 @@ internal class Program
     {
         const string dataPath = "bank_data.json";
 
+        // Authentication gate: only bank employees reach the system.
+        if (!Login.Prompt())
+            return;
+
         BankService service;
         try
         {

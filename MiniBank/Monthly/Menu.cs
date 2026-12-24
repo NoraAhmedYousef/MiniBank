@@ -23,6 +23,7 @@ public class Menu
         "9) Break fixed deposit",
         "10) Run month-end",
         "11) Show all alerts",
+        "12) Close account",
         "0) Exit",
     };
 
@@ -141,6 +142,7 @@ public class Menu
             case "9": BreakFixedDeposit(); break;
             case "10": RunMonthEnd(); break;
             case "11": ShowAllAlerts(); break;
+            case "12": CloseAccount(); break;
             case "0": return false;
             default: throw new InvalidAccountDataException("Unknown menu option.");
         }
@@ -220,6 +222,13 @@ public class Menu
         Console.WriteLine($"Deposit closed. Paid out: {payout:F2}");
     }
 
+    private void CloseAccount()
+    {
+        int number = ReadInt("Account number");
+        _service.CloseAccount(number);
+        Console.WriteLine($"Account #{number} closed.");
+    }
+
     private void RunMonthEnd()
     {
         int year = ReadInt("Year");
@@ -256,6 +265,7 @@ public class Menu
         Console.WriteLine("9) Break fixed deposit");
         Console.WriteLine("10) Run month-end");
         Console.WriteLine("11) Show all alerts");
+        Console.WriteLine("12) Close account");
         Console.WriteLine("0) Exit");
     }
 

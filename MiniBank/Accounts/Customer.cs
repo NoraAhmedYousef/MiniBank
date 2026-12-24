@@ -39,6 +39,8 @@ public class Customer
     
     internal void AttachAccount(Account account) => _accounts.Add(account);
 
+    internal void DetachAccount(Account account) => _accounts.Remove(account);
+
         internal void RestoreId(int id)
     {
         Id = id;

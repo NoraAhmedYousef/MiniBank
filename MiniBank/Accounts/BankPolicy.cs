@@ -22,4 +22,7 @@ public static class BankPolicy
  
     public const decimal LowBalanceLimit = 100m;
     public const decimal LargeTransferLimit = 10000m;
+
+    public const string StaffUsername = "admin";
+    public const string StaffPassword = "bank123";
 }

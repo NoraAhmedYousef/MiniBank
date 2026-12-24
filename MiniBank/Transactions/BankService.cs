@@ -73,6 +73,15 @@ public class BankService
         Record(to, TransactionType.TransferIn, amount, toBefore, $"Transfer from #{from.Number}", when);
     }
 
+    public void CloseAccount(int accountNumber)
+    {
+        var account = FindAccount(accountNumber);
+        if (account.Balance != 0)
+            throw new TransactionFailedException(
+                $"Account #{accountNumber} still holds {account.Balance:F2}. Withdraw the balance before closing.");
+        account.Owner.DetachAccount(account);
+    }
+
     internal Transaction Post(Account account, decimal signedAmount, TransactionType type, string description, DateTime when)
     {
         decimal before = account.Balance;
