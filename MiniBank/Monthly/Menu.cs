@@ -26,8 +26,7 @@ public class Menu
         "0) Exit",
     };
 
-    // Arrow-key selector for the main menu. Uses the already-printed menu as the
-    // backdrop: the 12 option lines sit directly above the "Choose: " prompt.
+  
     private static string ReadMenuChoice()
     {
         
